@@ -14,6 +14,46 @@ I wanted a simple way to plan my money week by week, and the budgeting apps I tr
 
 There's one user and no login. The first visit asks you to create your profile (your name and a budget name). After that, the home page shows your budget and accounts.
 
+## Demos
+
+Creating a profile starts from an empty database. The other demos use the sample data from step 5 of [Getting started](#getting-started), with today set to November 10, 2026.
+
+### Create your profile
+
+On the first visit, enter your name and keep or change the budget name.
+
+https://github.com/user-attachments/assets/77c95da3-0711-4dba-8b8a-171257750dee
+
+### Home
+
+Your budget and your accounts with their balances.
+
+![Home page with the Monthly Budget card and three accounts](https://github.com/user-attachments/assets/e68fe614-bac2-4505-beb6-7f50c887bb82)
+
+### Overview, Breakdown, and Calendar
+
+Open the budget to see the month's totals, its expenses by category, and every date each transaction lands on.
+
+https://github.com/user-attachments/assets/b75acb29-3d62-4dd6-94a1-d841081041c8
+
+| Overview                                                                                         | Breakdown                                                                                         | Calendar                                                                                         |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| ![Overview tab](https://github.com/user-attachments/assets/1c4447f6-2666-4c09-b0b0-3206213ed8cf) | ![Breakdown tab](https://github.com/user-attachments/assets/7fbf4ab7-5ccd-460c-9d43-1fe81831d962) | ![Calendar tab](https://github.com/user-attachments/assets/760290ea-6a01-47ed-b29f-b67c28bc5be9) |
+
+### Moving between months
+
+Use the arrows to move to another month, and "Back to today" to return to the current one.
+
+https://github.com/user-attachments/assets/3a895c2d-1fea-422e-9fab-0236c18dfa9c
+
+### Weekly outlook
+
+Check the accounts to include, mark a transaction that's already in your balance, and switch between 4 and 8 weeks.
+
+https://github.com/user-attachments/assets/df8680f8-a257-4371-8b33-4828a9dfa219
+
+![Weekly outlook with Checking and Credit card checked and one Groceries transaction marked as already in the balance](https://github.com/user-attachments/assets/87605d5b-9509-46f8-8d59-e7448e401b90)
+
 ## Tech stack
 
 - **Server:** NestJS 10, GraphQL (code first, Apollo Server), Prisma 6, PostgreSQL 16
