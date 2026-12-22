@@ -93,7 +93,7 @@ export const Transactions: React.FC<Props> = ({ setShouldDisplayAddIcon }) => {
   const handleTransactionClick = (transaction: TransactionObjectType) => {
     form.setFieldsValue({
       name: transaction.name,
-      amount: transaction.amount,
+      amount: Number(transaction.amount),
       startDate: parseCalendarDate(transaction.startDate),
       category: transaction.category,
       frequency: transaction.frequency,
