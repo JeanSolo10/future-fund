@@ -37,3 +37,5 @@ export type IncomeSubmitPayload = IncomeFormValues & {
 export type TransactionSubmitPayload =
   | ExpenseSubmitPayload
   | IncomeSubmitPayload;
+
+export type TransactionFormValues = ExpenseFormValues | IncomeFormValues;
