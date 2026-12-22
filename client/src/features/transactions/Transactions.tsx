@@ -124,7 +124,11 @@ export const Transactions: React.FC<Props> = ({ setShouldDisplayAddIcon }) => {
       refetchQueries: [GET_MONTHLY_SUMMARY, GET_CALENDAR_TRANSACTIONS],
     });
 
-    message.success('Expense deleted successfully');
+    message.success(
+      selectedTransaction.type === TransactionTypeEnum.EXPENSE
+        ? 'Expense deleted successfully'
+        : 'Income deleted successfully',
+    );
     handleFormTypeChange(null);
   };
 
