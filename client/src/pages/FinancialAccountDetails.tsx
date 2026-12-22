@@ -1,6 +1,7 @@
 import { useLazyQuery, useMutation } from '@apollo/client/react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { GET_FINANCIAL_ACCOUNT } from '../graphql/queries/GetFinancialAccount';
+import { GET_FINANCIAL_ACCOUNTS } from '../graphql/queries/GetFinancialAccounts';
 import { useEffect, useState } from 'react';
 import Decimal from 'decimal.js';
 import { Button, message } from 'antd';
@@ -69,6 +70,13 @@ export const FinancialAccountDetails: React.FC = () => {
       variables: {
         where: { id: financialAccount?.id },
       },
+      refetchQueries: [
+        {
+          query: GET_FINANCIAL_ACCOUNTS,
+          variables: { where: { userId: financialAccount.userId } },
+        },
+      ],
+      awaitRefetchQueries: true,
     });
 
     message.success('Account deleted');
