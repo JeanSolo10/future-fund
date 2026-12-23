@@ -49,10 +49,6 @@ export const TransactionFormModal: React.FC<Props> = ({
     if (formType !== null) {
       setActiveTab(formType);
     }
-
-    if (onFormTypeChange) {
-      onFormTypeChange(formType);
-    }
   }, [formType]);
 
   return (
