@@ -41,7 +41,11 @@ export const CreateBudgetFormModal: React.FC<Props> = ({
             <Button type="default" onClick={() => setOpenForm(false)}>
               Cancel
             </Button>
-            <Button type="primary" htmlType="submit">
+            <Button
+              type="primary"
+              htmlType="submit"
+              className="modal-save-button"
+            >
               Submit
             </Button>
           </div>
