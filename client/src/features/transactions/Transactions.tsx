@@ -7,7 +7,10 @@ import type { TransactionFormType } from './types';
 import type { TransactionObjectType } from '../../object-types/transaction/transaction.type';
 import { useParams } from 'react-router';
 import { Form, message, Tabs, type TabsProps } from 'antd';
-import type { TransactionSubmitPayload } from './components/forms/form.type';
+import type {
+  TransactionFormValues,
+  TransactionSubmitPayload,
+} from './components/forms/form.type';
 import { toTransactionInput } from './transactionHelper';
 import { Breakdown } from './features/Breakdown';
 import { CalendarView } from './features/CalendarView';
@@ -27,7 +30,7 @@ export const Transactions: React.FC<Props> = ({ setShouldDisplayAddIcon }) => {
     useState<TransactionObjectType | null>(null);
   const { viewedMonth } = useDateContext();
 
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<TransactionFormValues>();
 
   const { budgetId } = useParams();
 
@@ -93,7 +96,7 @@ export const Transactions: React.FC<Props> = ({ setShouldDisplayAddIcon }) => {
   const handleTransactionClick = (transaction: TransactionObjectType) => {
     form.setFieldsValue({
       name: transaction.name,
-      amount: transaction.amount,
+      amount: Number(transaction.amount),
       startDate: parseCalendarDate(transaction.startDate),
       category: transaction.category,
       frequency: transaction.frequency,
@@ -121,7 +124,11 @@ export const Transactions: React.FC<Props> = ({ setShouldDisplayAddIcon }) => {
       refetchQueries: [GET_MONTHLY_SUMMARY, GET_CALENDAR_TRANSACTIONS],
     });
 
-    message.success('Expense deleted successfully');
+    message.success(
+      selectedTransaction.type === TransactionTypeEnum.EXPENSE
+        ? 'Expense deleted successfully'
+        : 'Income deleted successfully',
+    );
     handleFormTypeChange(null);
   };
 
