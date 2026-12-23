@@ -23,6 +23,7 @@ export const CreateBudgetFormModal: React.FC<Props> = ({
       afterClose={() => form.resetFields()}
       destroyOnHidden
       footer={false}
+      centered={true}
     >
       <Form
         title="Account"
