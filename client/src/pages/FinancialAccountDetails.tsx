@@ -1,8 +1,8 @@
-import { useLazyQuery, useMutation } from '@apollo/client/react';
+import { skipToken, useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { GET_FINANCIAL_ACCOUNT } from '../graphql/queries/GetFinancialAccount';
 import { GET_FINANCIAL_ACCOUNTS } from '../graphql/queries/GetFinancialAccounts';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Decimal from 'decimal.js';
 import { Button, message } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
@@ -19,8 +19,11 @@ export const FinancialAccountDetails: React.FC = () => {
   const navigate = useNavigate();
 
   // queries
-  const [getFinancialAccount, { data: financialAccountData }] = useLazyQuery(
+  const { data: financialAccountData } = useQuery(
     GET_FINANCIAL_ACCOUNT,
+    financialAccountId
+      ? { variables: { where: { id: financialAccountId } } }
+      : skipToken,
   );
 
   // mutations
@@ -35,16 +38,6 @@ export const FinancialAccountDetails: React.FC = () => {
     useMutation(DELETE_FINANCIAL_ACCOUNT);
 
   // handlers
-  const fetchAccount = async (financialAccountId: string) => {
-    await getFinancialAccount({
-      variables: {
-        where: {
-          id: financialAccountId,
-        },
-      },
-    });
-  };
-
   const handleUpdateAccount = async (values: FinancialAccountUpdateInput) => {
     if (!financialAccount?.id) {
       return;
@@ -87,12 +80,6 @@ export const FinancialAccountDetails: React.FC = () => {
   const handleBackClick = () => {
     navigate('/');
   };
-
-  useEffect(() => {
-    if (financialAccountId && !financialAccount) {
-      fetchAccount(financialAccountId);
-    }
-  }, [financialAccountId]);
 
   const financialAccount = financialAccountData?.financialAccount;
 

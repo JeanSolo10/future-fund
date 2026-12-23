@@ -1,7 +1,7 @@
 import { Button, Form, message } from 'antd';
 import { Transactions } from '../features/transactions/Transactions';
-import { useEffect, useState } from 'react';
-import { useLazyQuery, useMutation } from '@apollo/client/react';
+import { useState } from 'react';
+import { skipToken, useMutation, useQuery } from '@apollo/client/react';
 import { CREATE_TRANSACTION } from '../graphql/mutations/CreateTransaction';
 import { GET_MONTHLY_SUMMARY } from '../graphql/queries/GetMonthlySummary';
 import { GET_CALENDAR_TRANSACTIONS } from '../graphql/queries/GetCalendarTransactions';
@@ -29,7 +29,10 @@ export const BudgetDetails: React.FC = () => {
   const navigate = useNavigate();
 
   // queries
-  const [getBudget, { data: budgetData }] = useLazyQuery(GET_BUDGET);
+  const { data: budgetData } = useQuery(
+    GET_BUDGET,
+    budgetId ? { variables: { where: { id: budgetId } } } : skipToken,
+  );
 
   // mutations
   const [createTransactionMutation] = useMutation(CREATE_TRANSACTION, {
@@ -84,22 +87,6 @@ export const BudgetDetails: React.FC = () => {
   const handleBackClick = () => {
     navigate('/');
   };
-
-  const fetchBudget = async (budgetId: string) => {
-    await getBudget({
-      variables: {
-        where: {
-          id: budgetId,
-        },
-      },
-    });
-  };
-
-  useEffect(() => {
-    if (budgetId && !budget) {
-      fetchBudget(budgetId);
-    }
-  }, [budgetId]);
 
   const budget = budgetData?.budget;
 
