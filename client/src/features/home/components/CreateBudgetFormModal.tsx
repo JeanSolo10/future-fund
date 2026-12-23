@@ -25,12 +25,7 @@ export const CreateBudgetFormModal: React.FC<Props> = ({
       footer={false}
       centered={true}
     >
-      <Form
-        title="Account"
-        form={form}
-        layout="vertical"
-        onFinish={onFormSubmit}
-      >
+      <Form form={form} layout="vertical" onFinish={onFormSubmit}>
         <Form.Item
           label="Name"
           name="name"
