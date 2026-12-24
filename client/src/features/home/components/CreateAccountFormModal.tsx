@@ -79,11 +79,7 @@ export const CreateAccountFormModal: React.FC<Props> = ({
             <Button type="default" onClick={() => setOpenForm(false)}>
               Cancel
             </Button>
-            <Button
-              type="primary"
-              htmlType="submit"
-              className="modal-save-button"
-            >
+            <Button type="primary" htmlType="submit">
               Submit
             </Button>
           </div>

@@ -139,6 +139,7 @@ export const CalendarView: React.FC<Props> = ({ budgetId }) => {
       {isViewingCurrentMonth && budgetId && (
         <Button
           className="weekly-outlook-button"
+          type="primary"
           shape="round"
           size="large"
           icon={<LineChartOutlined />}

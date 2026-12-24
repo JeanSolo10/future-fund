@@ -20,12 +20,3 @@
   margin: 0 0 var(--space-lg);
   color: rgba(0, 0, 0, 0.6);
 }
-
-.create-profile-content .create-profile-button.ant-btn {
-  background-color: var(--button-highlight);
-}
-
-.create-profile-content .create-profile-button.ant-btn:not(:disabled):hover,
-.create-profile-content .create-profile-button.ant-btn:not(:disabled):active {
-  background-color: var(--menu-sub-menu-highlight);
-}

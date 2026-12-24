@@ -103,6 +103,7 @@ export const BudgetDetails: React.FC = () => {
         <div className="plus-button-container">
           <Button
             className="plus-button"
+            type="primary"
             shape="circle"
             icon={<PlusOutlined />}
             onClick={() => handleFormTypeChange(TransactionTypeEnum.EXPENSE)}

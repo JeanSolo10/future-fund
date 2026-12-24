@@ -56,12 +56,8 @@
   z-index: 999;
 }
 
-.budget-details-page .plus-button-container .plus-button,
-.budget-details-page .plus-button-container .plus-button:hover {
+.budget-details-page .plus-button-container .plus-button {
   width: 50px;
   height: 50px;
   font-size: 20px;
-  background-color: var(--button-highlight);
-  border-color: var(--button-highlight);
-  color: var(--standard-white-color);
 }

@@ -33,7 +33,8 @@ export const DateNavigation = () => {
       {!isViewingCurrentMonth && (
         <Button
           className="today-button"
-          type="text"
+          color="primary"
+          variant="text"
           size="small"
           icon={<CalendarOutlined />}
           aria-label="Back to today"

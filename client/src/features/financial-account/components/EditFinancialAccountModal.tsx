@@ -103,12 +103,7 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
           <Button onClick={onCancel} disabled={loading}>
             Cancel
           </Button>
-          <Button
-            type="primary"
-            htmlType="submit"
-            loading={loading}
-            className="modal-save-button"
-          >
+          <Button type="primary" htmlType="submit" loading={loading}>
             Save Changes
           </Button>
           <Popconfirm
