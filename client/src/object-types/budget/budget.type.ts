@@ -14,5 +14,5 @@ export type BudgetCreateInput = {
 };
 
 export type BudgetUpdateInput = {
-  name?: string;
+  name: string;
 };

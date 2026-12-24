@@ -7,7 +7,7 @@ import Decimal from 'decimal.js';
 import { Button, message } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 import { EditFinancialAccountModal } from '../features/financial-account/components/EditFinancialAccountModal';
-import type { FinancialAccountUpdateInput } from '../object-types/financial-account/financial-account.type';
+import type { EditAccountFormValues } from '../features/financial-account/components/form.type';
 import { UPDATE_FINANCIAL_ACCOUNT } from '../graphql/mutations/UpdateFinancialAccount';
 import { DELETE_FINANCIAL_ACCOUNT } from '../graphql/mutations/DeleteFinancialAccount';
 
@@ -38,7 +38,7 @@ export const FinancialAccountDetails: React.FC = () => {
     useMutation(DELETE_FINANCIAL_ACCOUNT);
 
   // handlers
-  const handleUpdateAccount = async (values: FinancialAccountUpdateInput) => {
+  const handleUpdateAccount = async (values: EditAccountFormValues) => {
     if (!financialAccount?.id) {
       return;
     }
@@ -46,7 +46,11 @@ export const FinancialAccountDetails: React.FC = () => {
     await updateFinancialAccountMutation({
       variables: {
         where: { id: financialAccount?.id },
-        data: { ...values },
+        data: {
+          name: values.name,
+          type: values.type,
+          balance: new Decimal(values.balance),
+        },
       },
     });
 

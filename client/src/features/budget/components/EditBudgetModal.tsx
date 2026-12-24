@@ -1,14 +1,17 @@
 import { Modal, Form, Input, Button } from 'antd';
 import type React from 'react';
 import { useEffect } from 'react';
-import type { BudgetObjectType } from '../../../object-types/budget/budget.type';
+import type {
+  BudgetObjectType,
+  BudgetUpdateInput,
+} from '../../../object-types/budget/budget.type';
 import { FIELD_REQUIRED_TEXT } from '../../../common/constant';
 
 type Props = {
   open: boolean;
   onCancel: () => void;
-  onUpdate: (values: { name: string }) => void;
-  initialValues?: Partial<BudgetObjectType>;
+  onUpdate: (values: BudgetUpdateInput) => void;
+  initialValues?: BudgetObjectType;
   loading?: boolean;
 };
 
@@ -19,7 +22,7 @@ export const EditBudgetModal: React.FC<Props> = ({
   initialValues,
   loading,
 }) => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<BudgetUpdateInput>();
 
   useEffect(() => {
     if (open && initialValues) {
@@ -42,7 +45,7 @@ export const EditBudgetModal: React.FC<Props> = ({
         onFinish={onUpdate}
         initialValues={initialValues}
       >
-        <Form.Item
+        <Form.Item<BudgetUpdateInput>
           label="Budget Name"
           name="name"
           rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}
