@@ -139,7 +139,7 @@ export const BudgetDetails: React.FC = () => {
         open={isEditModalOpen}
         onCancel={() => setIsEditModalOpen(false)}
         onUpdate={handleUpdateBudget}
-        initialValues={{ ...budget }}
+        initialValues={budget ?? undefined}
         loading={updatingBudget}
       />
     </div>

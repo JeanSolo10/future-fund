@@ -111,7 +111,7 @@ export const FinancialAccountDetails: React.FC = () => {
         onCancel={() => setIsEditModalOpen(false)}
         onUpdate={handleUpdateAccount}
         onDelete={handleDeleteFinancialAccount}
-        initialValues={{ ...financialAccount }}
+        initialValues={financialAccount ?? undefined}
         loading={updatingFinancialAccount || deletingFinancialAccount}
       />
     </div>
