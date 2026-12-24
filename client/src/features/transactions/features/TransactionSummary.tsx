@@ -9,8 +9,8 @@ export const TransactionSummary: React.FC<Props> = ({
   totalIncome,
   totalExpense,
 }) => {
-  let income = totalIncome ?? '0';
-  let expenses = totalExpense ?? '0';
+  const income = totalIncome ?? '0';
+  const expenses = totalExpense ?? '0';
 
   const calculateRemainingBalance = (): string => {
     const remaining = new Decimal(income)

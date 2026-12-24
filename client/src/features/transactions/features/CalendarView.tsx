@@ -1,6 +1,6 @@
 import { CalendarTransactionItem } from '../components/CalendarTransactionItem';
 import { useMemo, useState } from 'react';
-import { Button, Drawer } from 'antd';
+import { Button, Drawer, type CalendarProps } from 'antd';
 import { LineChartOutlined } from '@ant-design/icons';
 import { WeeklyOutlook } from './WeeklyOutlook';
 import { useWindowSize } from '../../../hooks/useWindowSize';
@@ -49,10 +49,9 @@ export const CalendarView: React.FC<Props> = ({ budgetId }) => {
       : skipToken,
   );
 
-  const calendarTransactions =
-    calendarTransactionsData?.calendarTransactions ?? [];
-
   const calendarTransactionsByDate = useMemo(() => {
+    const calendarTransactions =
+      calendarTransactionsData?.calendarTransactions ?? [];
     const grouped: Record<CalendarDate, CalendarTransactionObjectType[]> = {};
 
     calendarTransactions.forEach((calendarTransaction) => {
@@ -63,7 +62,7 @@ export const CalendarView: React.FC<Props> = ({ budgetId }) => {
     });
 
     return grouped;
-  }, [calendarTransactions]);
+  }, [calendarTransactionsData?.calendarTransactions]);
 
   if (error) {
     return <div>There was an error fetching data</div>;
@@ -105,7 +104,7 @@ export const CalendarView: React.FC<Props> = ({ budgetId }) => {
     );
   };
 
-  const cellRender = (current: DateTime, info: any) => {
+  const cellRender: CalendarProps<DateTime>['cellRender'] = (current, info) => {
     if (info.type === 'date') {
       return dateCellRender(toCalendarDate(current));
     }
