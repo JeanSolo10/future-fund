@@ -85,7 +85,6 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
           label={balanceFieldText.label}
           extra={balanceFieldText.extra}
           name="balance"
-          rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}
         >
           <InputNumber
             precision={2}

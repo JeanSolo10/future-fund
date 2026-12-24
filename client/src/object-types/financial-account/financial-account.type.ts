@@ -31,7 +31,7 @@ export type FinancialAccountsWhereInput = {
 export type FinancialAccountCreateInput = {
   name: string;
   type: AccountType;
-  balance?: Decimal;
+  balance?: Decimal | null;
   userId: string;
 };
 

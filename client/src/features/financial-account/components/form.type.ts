@@ -3,5 +3,5 @@ import type { AccountType } from '../../../object-types/financial-account/financ
 export type EditAccountFormValues = {
   name: string;
   type: AccountType;
-  balance: number;
+  balance?: number | null;
 };

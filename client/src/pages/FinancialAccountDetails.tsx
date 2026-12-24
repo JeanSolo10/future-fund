@@ -49,7 +49,10 @@ export const FinancialAccountDetails: React.FC = () => {
         data: {
           name: values.name,
           type: values.type,
-          balance: new Decimal(values.balance),
+          balance:
+            typeof values.balance === 'number'
+              ? new Decimal(values.balance)
+              : null,
         },
       },
     });
