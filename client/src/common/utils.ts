@@ -1,11 +1,11 @@
-export const isEmptyArray = (arr: Array<any>) => {
+export const isEmptyArray = (arr: unknown[]) => {
   if (Array.isArray(arr) && arr.length === 0) {
     return true;
   }
   return false;
 };
 
-export const isEmptyObject = (obj: any) => {
+export const isEmptyObject = (obj: unknown) => {
   if (!obj || typeof obj !== 'object') {
     return false;
   }

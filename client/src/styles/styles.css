@@ -3,12 +3,3 @@ body {
   margin: 0;
   padding: 0;
 }
-
-.modal-save-button {
-  background-color: var(--button-highlight);
-}
-
-.modal-save-button.ant-btn:not(:disabled):hover,
-.modal-save-button.ant-btn:not(:disabled):active {
-  background-color: var(--menu-sub-menu-highlight);
-}

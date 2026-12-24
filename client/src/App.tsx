@@ -1,7 +1,8 @@
-import { Result, Spin } from 'antd';
+import { ConfigProvider, Result, Spin } from 'antd';
 import { UserProvider, useUserContext } from './context/UserContext';
 import { Router } from './routes/router';
 import { CreateProfile } from './pages/CreateProfile';
+import { theme } from './styles/theme';
 
 const UserGate = () => {
   const { user, isUserLoading, hasUserError } = useUserContext();
@@ -29,8 +30,10 @@ const UserGate = () => {
 
 export const App = () => {
   return (
-    <UserProvider>
-      <UserGate />
-    </UserProvider>
+    <ConfigProvider theme={theme}>
+      <UserProvider>
+        <UserGate />
+      </UserProvider>
+    </ConfigProvider>
   );
 };

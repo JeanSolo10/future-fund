@@ -135,11 +135,7 @@ export const IncomeForm: React.FC<Props> = ({ form, onSubmit, onDelete }) => {
               Delete
             </Button>
           )}
-          <Button
-            type="primary"
-            htmlType="submit"
-            className="modal-save-button"
-          >
+          <Button type="primary" htmlType="submit">
             Save
           </Button>
         </div>

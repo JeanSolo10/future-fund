@@ -6,7 +6,7 @@ import type {
 } from '../../object-types/financial-account/financial-account.type';
 
 type MutationReturnType = {
-  financialAccount: FinancialAccountObjectType;
+  createFinancialAccount: FinancialAccountObjectType;
 };
 
 type MutationVariables = {
@@ -17,7 +17,7 @@ export const CREATE_FINANCIAL_ACCOUNT: TypedDocumentNode<
   MutationReturnType,
   MutationVariables
 > = gql`
-  mutation CreateTransaction($data: FinancialAccountCreateInput!) {
+  mutation CreateFinancialAccount($data: FinancialAccountCreateInput!) {
     createFinancialAccount(data: $data) {
       id
       name

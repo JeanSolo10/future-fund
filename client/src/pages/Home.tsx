@@ -4,18 +4,23 @@ import { useUserContext } from '../context/UserContext.tsx';
 import { BudgetCard } from '../features/budget/BudgetCard.tsx';
 import { FinancialAccounts } from '../features/financial-account/FinancialAccountsList.tsx';
 import { APP_NAME } from '../common/enum.ts';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CREATE_FINANCIAL_ACCOUNT } from '../graphql/mutations/CreateFinancialAccount.ts';
 import { Button, Form } from 'antd';
+import Decimal from 'decimal.js';
 import '../styles/Home.css';
 import { CreateAccountFormModal } from '../features/home/components/CreateAccountFormModal.tsx';
 import { CreateBudgetFormModal } from '../features/home/components/CreateBudgetFormModal.tsx';
 import { CREATE_BUDGET } from '../graphql/mutations/CreateBudget.ts';
 import { GET_CURRENT_USER } from '../graphql/queries/GetCurrentUser.ts';
+import type {
+  CreateAccountFormValues,
+  CreateBudgetFormValues,
+} from '../features/home/components/form.type.ts';
 
 export const Home: React.FC = () => {
-  const [createAccountForm] = Form.useForm();
-  const [createBudgetForm] = Form.useForm();
+  const [createAccountForm] = Form.useForm<CreateAccountFormValues>();
+  const [createBudgetForm] = Form.useForm<CreateBudgetFormValues>();
   const [openCreateAccountForm, setOpenCreateAccountForm] = useState(false);
   const [openCreateBudgetForm, setOpenCreateBudgetForm] = useState(false);
 
@@ -29,10 +34,22 @@ export const Home: React.FC = () => {
   const [createFinancialAccount] = useMutation(CREATE_FINANCIAL_ACCOUNT);
   const [createBudget] = useMutation(CREATE_BUDGET);
 
-  const handleCreateFinancialAccount = () => {
+  const handleCreateFinancialAccount = (values: CreateAccountFormValues) => {
+    if (!user) {
+      return;
+    }
+
     createFinancialAccount({
       variables: {
-        data: { ...createAccountForm.getFieldsValue(true), userId: user?.id! },
+        data: {
+          name: values.name,
+          type: values.type,
+          balance:
+            typeof values.balance === 'number'
+              ? new Decimal(values.balance)
+              : undefined,
+          userId: user.id,
+        },
       },
       onCompleted: () => {
         setOpenCreateAccountForm(false);
@@ -41,13 +58,14 @@ export const Home: React.FC = () => {
     });
   };
 
-  const handleCreateBudget = () => {
+  const handleCreateBudget = (values: CreateBudgetFormValues) => {
+    if (!user) {
+      return;
+    }
+
     createBudget({
       variables: {
-        data: {
-          ...createBudgetForm.getFieldsValue(true),
-          userId: user?.id!,
-        },
+        data: { name: values.name, userId: user.id },
       },
       onCompleted: () => {
         setOpenCreateBudgetForm(false);
@@ -65,12 +83,6 @@ export const Home: React.FC = () => {
 
     return initialMessage.concat('!');
   };
-
-  useEffect(() => {
-    if (user?.name) {
-      getWelcomeMessage(user.name);
-    }
-  }, [user?.name]);
 
   const handleCreateBudgetClick = () => {
     setOpenCreateBudgetForm(true);

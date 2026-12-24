@@ -70,13 +70,7 @@ export const CreateProfile: React.FC = () => {
           >
             <Input />
           </Form.Item>
-          <Button
-            type="primary"
-            htmlType="submit"
-            loading={loading}
-            block
-            className="create-profile-button"
-          >
+          <Button type="primary" htmlType="submit" loading={loading} block>
             Create profile
           </Button>
         </Form>

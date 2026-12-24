@@ -15,13 +15,14 @@ import {
 } from '../../../object-types/financial-account/financial-account.type';
 import { FIELD_REQUIRED_TEXT } from '../../../common/constant';
 import { getBalanceFieldText } from '../financialAccountHelper';
+import type { EditAccountFormValues } from './form.type';
 
 type Props = {
   open: boolean;
   onCancel: () => void;
-  onUpdate: (values: { name: string }) => void;
+  onUpdate: (values: EditAccountFormValues) => void;
   onDelete: () => void;
-  initialValues?: Partial<FinancialAccountObjectType>;
+  initialValues?: FinancialAccountObjectType;
   loading?: boolean;
 };
 
@@ -33,13 +34,20 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
   initialValues,
   loading,
 }) => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<EditAccountFormValues>();
   const accountType = Form.useWatch('type', form);
   const balanceFieldText = getBalanceFieldText(accountType);
 
   useEffect(() => {
     if (open && initialValues) {
-      form.setFieldsValue(initialValues);
+      form.setFieldsValue({
+        name: initialValues.name,
+        type: initialValues.type,
+        balance:
+          initialValues.balance === null
+            ? undefined
+            : Number(initialValues.balance),
+      });
     }
   }, [open, initialValues, form]);
 
@@ -52,20 +60,15 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
       destroyOnHidden
       centered={true}
     >
-      <Form
-        form={form}
-        layout="vertical"
-        onFinish={onUpdate}
-        initialValues={initialValues}
-      >
-        <Form.Item
+      <Form form={form} layout="vertical" onFinish={onUpdate}>
+        <Form.Item<EditAccountFormValues>
           label="Name"
           name="name"
           rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}
         >
           <Input placeholder="My Bank" />
         </Form.Item>
-        <Form.Item
+        <Form.Item<EditAccountFormValues>
           label="Type"
           name="type"
           rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}
@@ -78,11 +81,10 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
             placeholder="Select a type"
           />
         </Form.Item>
-        <Form.Item
+        <Form.Item<EditAccountFormValues>
           label={balanceFieldText.label}
           extra={balanceFieldText.extra}
           name="balance"
-          rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}
         >
           <InputNumber
             precision={2}
@@ -101,12 +103,7 @@ export const EditFinancialAccountModal: React.FC<Props> = ({
           <Button onClick={onCancel} disabled={loading}>
             Cancel
           </Button>
-          <Button
-            type="primary"
-            htmlType="submit"
-            loading={loading}
-            className="modal-save-button"
-          >
+          <Button type="primary" htmlType="submit" loading={loading}>
             Save Changes
           </Button>
           <Popconfirm

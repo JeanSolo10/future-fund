@@ -11,7 +11,9 @@
     "test:server": "npm run test --workspace=server",
     "test:server:watch": "npm run test:watch --workspace=server",
     "typecheck:server": "npm run typecheck --workspace=server",
-    "typecheck:client": "npm run typecheck --workspace=client"
+    "typecheck:client": "npm run typecheck --workspace=client",
+    "lint:client": "npm run lint --workspace=client",
+    "format:client": "npm run format --workspace=client"
   },
   "repository": {
     "type": "git",

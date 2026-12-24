@@ -249,17 +249,7 @@
   right: var(--space-md);
   bottom: var(--space-md);
   z-index: 10;
-  background-color: var(--button-highlight);
-  border-color: var(--button-highlight);
-  color: var(--standard-white-color);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-}
-
-.calendar-content .weekly-outlook-button.ant-btn:not(:disabled):hover,
-.calendar-content .weekly-outlook-button.ant-btn:not(:disabled):active {
-  background-color: var(--menu-sub-menu-highlight);
-  border-color: var(--menu-sub-menu-highlight);
-  color: var(--standard-white-color);
 }
 
 .weekly-outlook {

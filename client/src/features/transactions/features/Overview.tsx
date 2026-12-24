@@ -1,6 +1,9 @@
 import type { FormInstance } from 'antd';
 import { TransactionFormModal } from '../components/TransactionFormModal';
-import type { TransactionSubmitPayload } from '../components/forms/form.type';
+import type {
+  TransactionFormValues,
+  TransactionSubmitPayload,
+} from '../components/forms/form.type';
 import type { TransactionFormType } from '../types';
 import type { TransactionObjectType } from '../../../object-types/transaction/transaction.type';
 import { TransactionTypeEnum } from '../../../object-types/transaction/transaction.enums';
@@ -13,7 +16,7 @@ type Props = {
   incomes: TransactionObjectType[];
   expenses: TransactionObjectType[];
   onTransactionClick: (transaction: TransactionObjectType) => void;
-  form: FormInstance<any>;
+  form: FormInstance<TransactionFormValues>;
   formType: TransactionFormType;
   onFormClose: () => void;
   onTransactionUpdate: (payload: TransactionSubmitPayload) => Promise<void>;
