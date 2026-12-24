@@ -15,7 +15,10 @@ import { EditBudgetModal } from '../features/budget/components/EditBudgetModal';
 
 import '../styles/Budget.css';
 import type { TransactionFormType } from '../features/transactions/types';
-import type { TransactionSubmitPayload } from '../features/transactions/components/forms/form.type';
+import type {
+  TransactionFormValues,
+  TransactionSubmitPayload,
+} from '../features/transactions/components/forms/form.type';
 import { toTransactionInput } from '../features/transactions/transactionHelper';
 import { TransactionTypeEnum } from '../object-types/transaction/transaction.enums';
 
@@ -24,7 +27,7 @@ export const BudgetDetails: React.FC = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [shouldDisplayAddIcon, setShouldDisplayAddIcon] = useState(true);
 
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<TransactionFormValues>();
   const { budgetId } = useParams();
   const navigate = useNavigate();
 
@@ -56,11 +59,15 @@ export const BudgetDetails: React.FC = () => {
   };
 
   const handleCreateTransaction = async (payload: TransactionSubmitPayload) => {
+    if (!budget?.id) {
+      return;
+    }
+
     await createTransactionMutation({
       variables: {
         data: {
           ...toTransactionInput(payload),
-          budgetId: budget?.id!,
+          budgetId: budget.id,
         },
       },
     });

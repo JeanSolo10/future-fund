@@ -1,12 +1,13 @@
 import { Modal, Form, Input, type FormInstance, Button } from 'antd';
 import type React from 'react';
 import { FIELD_REQUIRED_TEXT } from '../../../common/constant';
+import type { CreateBudgetFormValues } from './form.type';
 
 type Props = {
   openForm: boolean;
   setOpenForm: React.Dispatch<React.SetStateAction<boolean>>;
-  form: FormInstance;
-  onFormSubmit: () => void;
+  form: FormInstance<CreateBudgetFormValues>;
+  onFormSubmit: (values: CreateBudgetFormValues) => void;
 };
 
 export const CreateBudgetFormModal: React.FC<Props> = ({
@@ -26,7 +27,7 @@ export const CreateBudgetFormModal: React.FC<Props> = ({
       centered={true}
     >
       <Form form={form} layout="vertical" onFinish={onFormSubmit}>
-        <Form.Item
+        <Form.Item<CreateBudgetFormValues>
           label="Name"
           name="name"
           rules={[{ required: true, message: FIELD_REQUIRED_TEXT }]}

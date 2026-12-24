@@ -1,3 +1,5 @@
+import type Decimal from 'decimal.js';
+
 export const AccountTypeEnum = {
   BANK: 'BANK',
   CREDIT_CARD: 'CREDIT_CARD',
@@ -29,7 +31,7 @@ export type FinancialAccountsWhereInput = {
 export type FinancialAccountCreateInput = {
   name: string;
   type: AccountType;
-  balance?: string;
+  balance?: Decimal;
   userId: string;
 };
 
