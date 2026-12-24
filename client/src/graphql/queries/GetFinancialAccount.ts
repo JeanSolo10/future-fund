@@ -6,7 +6,7 @@ import type {
 } from '../../object-types/financial-account/financial-account.type';
 
 type QueryReturnType = {
-  financialAccount: FinancialAccountObjectType;
+  financialAccount: FinancialAccountObjectType | null;
 };
 
 type QueryVariables = {

@@ -1,7 +1,7 @@
 import type { BudgetObjectType } from '../budget/budget.type';
 
 export type UserObjectType = {
-  __typename: 'User';
+  __typename: 'UserObject';
   id: string;
   name: string;
   budget: BudgetObjectType | null;

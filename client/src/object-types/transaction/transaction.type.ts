@@ -7,7 +7,7 @@ import type {
 import type { CalendarDate } from '../../common/date';
 
 export type TransactionObjectType = {
-  __typename: 'Transaction';
+  __typename: 'TransactionObject';
   id: string;
   amount: string;
   name: string;

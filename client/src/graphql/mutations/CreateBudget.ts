@@ -6,7 +6,7 @@ import type {
 } from '../../object-types/budget/budget.type';
 
 type MutationReturnType = {
-  budget: BudgetObjectType;
+  createBudget: BudgetObjectType;
 };
 
 type MutationVariables = {

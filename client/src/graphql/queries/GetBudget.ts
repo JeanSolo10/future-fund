@@ -6,7 +6,7 @@ import type {
 } from '../../object-types/budget/budget.type';
 
 type QueryReturnType = {
-  budget: BudgetObjectType;
+  budget: BudgetObjectType | null;
 };
 
 type QueryVariables = {
