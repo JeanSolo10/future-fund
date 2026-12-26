@@ -116,19 +116,22 @@ You need Node 22 (see `.nvmrc`), npm, and Docker.
 
 Run these from the repo root unless the command changes directory.
 
-| Task                                                     | Command                                                                     |
-| -------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Start Postgres                                           | `docker compose -f docker-compose.dev.yml up -d`                            |
-| Start the server in watch mode                           | `npm run start:dev`                                                         |
-| Start the client                                         | `npm run start:client`                                                      |
-| Apply migrations and generate the Prisma client          | `npm run db:deploy:server`                                                  |
-| Load sample data into an empty database                  | `cd server && npx prisma db seed`                                           |
-| Reset the database to the sample data (deletes all data) | `cd server && npx prisma migrate reset`                                     |
-| Run the server tests                                     | `npm run test:server`                                                       |
-| Run the server tests on every save                       | `npm run test:server:watch`                                                 |
-| Typecheck                                                | `npm run typecheck:server` and `npm run typecheck:client`                   |
-| Lint the server (check only)                             | `cd server && npx eslint "src/**/*.ts"`                                     |
-| Check formatting                                         | `npm run format --workspace=server` and `npm run format --workspace=client` |
+| Task                                                     | Command                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------- |
+| Start Postgres                                           | `docker compose -f docker-compose.dev.yml up -d`          |
+| Start the server in watch mode                           | `npm run start:dev`                                       |
+| Start the client                                         | `npm run start:client`                                    |
+| Open the client to other devices on your network         | `npm run start:client:network`                            |
+| Apply migrations and generate the Prisma client          | `npm run db:deploy:server`                                |
+| Load sample data into an empty database                  | `cd server && npx prisma db seed`                         |
+| Reset the database to the sample data (deletes all data) | `cd server && npx prisma migrate reset`                   |
+| Run the server tests                                     | `npm run test:server`                                     |
+| Run the server tests on every save                       | `npm run test:server:watch`                               |
+| Typecheck                                                | `npm run typecheck:server` and `npm run typecheck:client` |
+| Lint                                                     | `npm run lint:server` and `npm run lint:client`           |
+| Check formatting                                         | `npm run format:server` and `npm run format:client`       |
+| Build the client                                         | `npm run build:client`                                    |
+| Run all of the checks above, before pushing              | `npm run check:before-push`                               |
 
 ## How the rules work
 

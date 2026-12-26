@@ -21,7 +21,8 @@
     "db:deploy": "npx prisma migrate deploy && npx prisma generate",
     "prisma:reset": "npx prisma migrate reset",
     "check": "npm run lint && npm run format",
-    "typecheck": "tsc --noEmit --incremental false"
+    "typecheck": "tsc --noEmit --incremental false",
+    "lint:check": "eslint \"src/**/*.ts\""
   },
   "dependencies": {
     "@apollo/server": "^4.11.2",

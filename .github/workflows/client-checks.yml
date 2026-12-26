@@ -24,3 +24,5 @@ jobs:
         run: npm run lint:client
       - name: Check formatting
         run: npm run format:client
+      - name: Build
+        run: npm run build:client
