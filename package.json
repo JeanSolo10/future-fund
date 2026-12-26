@@ -13,7 +13,8 @@
     "typecheck:server": "npm run typecheck --workspace=server",
     "typecheck:client": "npm run typecheck --workspace=client",
     "lint:client": "npm run lint --workspace=client",
-    "format:client": "npm run format --workspace=client"
+    "format:client": "npm run format --workspace=client",
+    "start:client:network": "npm run dev:network --workspace=client"
   },
   "repository": {
     "type": "git",

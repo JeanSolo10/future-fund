@@ -121,6 +121,7 @@ Run these from the repo root unless the command changes directory.
 | Start Postgres                                           | `docker compose -f docker-compose.dev.yml up -d`                            |
 | Start the server in watch mode                           | `npm run start:dev`                                                         |
 | Start the client                                         | `npm run start:client`                                                      |
+| Open the client to other devices on your network         | `npm run start:client:network`                                              |
 | Apply migrations and generate the Prisma client          | `npm run db:deploy:server`                                                  |
 | Load sample data into an empty database                  | `cd server && npx prisma db seed`                                           |
 | Reset the database to the sample data (deletes all data) | `cd server && npx prisma migrate reset`                                     |
