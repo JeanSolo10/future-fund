@@ -130,6 +130,7 @@ Run these from the repo root unless the command changes directory.
 | Typecheck                                                | `npm run typecheck:server` and `npm run typecheck:client` |
 | Lint                                                     | `npm run lint:server` and `npm run lint:client`           |
 | Check formatting                                         | `npm run format:server` and `npm run format:client`       |
+| Build the client                                         | `npm run build:client`                                    |
 | Run all of the checks above, before pushing              | `npm run check:before-push`                               |
 
 ## How the rules work
