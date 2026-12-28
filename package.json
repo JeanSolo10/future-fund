@@ -10,6 +10,8 @@
     "start:client": "npm run dev --workspace=client",
     "test:server": "npm run test --workspace=server",
     "test:server:watch": "npm run test:watch --workspace=server",
+    "test:client": "npm run test --workspace=client",
+    "test:client:watch": "npm run test:watch --workspace=client",
     "typecheck:server": "npm run typecheck --workspace=server",
     "typecheck:client": "npm run typecheck --workspace=client",
     "lint:client": "npm run lint --workspace=client",
