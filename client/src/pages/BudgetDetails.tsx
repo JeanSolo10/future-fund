@@ -80,12 +80,17 @@ export const BudgetDetails: React.FC = () => {
       return;
     }
 
-    await updateBudgetMutation({
-      variables: {
-        where: { id: budget?.id },
-        data: { ...values },
-      },
-    });
+    try {
+      await updateBudgetMutation({
+        variables: {
+          where: { id: budget.id },
+          data: { ...values },
+        },
+      });
+    } catch {
+      message.error('There was an error updating your budget. Try again.');
+      return;
+    }
 
     message.success('Budget updated successfully');
     setIsEditModalOpen(false);
