@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/df8680f8-a257-4371-8b33-4828a9dfa219
 
 ## Getting started
 
-You need Node 22 (see `.nvmrc`), npm, and Docker.
+You need Node 22.22.2 or a newer 22 release, npm, and Docker.
 
 1. Install dependencies from the repo root:
 
@@ -127,6 +127,8 @@ Run these from the repo root unless the command changes directory.
 | Reset the database to the sample data (deletes all data) | `cd server && npx prisma migrate reset`                   |
 | Run the server tests                                     | `npm run test:server`                                     |
 | Run the server tests on every save                       | `npm run test:server:watch`                               |
+| Run the client tests                                     | `npm run test:client`                                     |
+| Run the client tests on every save                       | `npm run test:client:watch`                               |
 | Typecheck                                                | `npm run typecheck:server` and `npm run typecheck:client` |
 | Lint                                                     | `npm run lint:server` and `npm run lint:client`           |
 | Check formatting                                         | `npm run format:server` and `npm run format:client`       |
@@ -155,7 +157,14 @@ The rules live in pure functions on the server, each with a spec next to it:
 
 The server tests cover the core rules above, not every service and resolver, since those are the parts you're most likely to reshape. They're there so a change shows you what else it affects. When a spec fails, either your change broke something you didn't intend, or you changed how a calculation works on purpose. If it's the second, update the spec to match your rule.
 
-A GitHub Actions workflow (`.github/workflows/server-tests.yml`) runs the server tests on every pull request into `main` and every push to `main`. It comes with the repo, so it runs in your own copy on GitHub too. On a fork, you may need to enable workflows on the Actions tab first. To make the merge button wait for the tests, add a ruleset for `main` (Settings, then Rules, then Rulesets) that requires the "Server tests" status check.
+The client tests open real pages with a fake server and check what a person would see, such as an error message when an update fails. They use [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/), which [React's docs recommend](https://react.dev/warnings/react-dom-test-utils). They run in jsdom, a simulated browser, so they don't need the server, a database, or a real browser.
+
+Two GitHub Actions workflows run on every pull request into `main` and every push to `main`:
+
+- `.github/workflows/server-tests.yml` runs the server tests.
+- `.github/workflows/client-checks.yml` runs the client's typecheck, lint, formatting check, tests, and build.
+
+They come with the repo, so they run in your own copy on GitHub too. On a fork, you may need to enable workflows on the Actions tab first. To make the merge button wait for them, add a ruleset for `main` (Settings, then Rules, then Rulesets) that requires the "Server tests" and "Client checks" status checks.
 
 ## Making it your own
 
