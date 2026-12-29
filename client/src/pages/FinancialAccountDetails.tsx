@@ -43,19 +43,24 @@ export const FinancialAccountDetails: React.FC = () => {
       return;
     }
 
-    await updateFinancialAccountMutation({
-      variables: {
-        where: { id: financialAccount?.id },
-        data: {
-          name: values.name,
-          type: values.type,
-          balance:
-            typeof values.balance === 'number'
-              ? new Decimal(values.balance)
-              : null,
+    try {
+      await updateFinancialAccountMutation({
+        variables: {
+          where: { id: financialAccount.id },
+          data: {
+            name: values.name,
+            type: values.type,
+            balance:
+              typeof values.balance === 'number'
+                ? new Decimal(values.balance)
+                : null,
+          },
         },
-      },
-    });
+      });
+    } catch {
+      message.error('There was an error updating your account. Try again.');
+      return;
+    }
 
     message.success('Account updated successfully');
     setIsEditModalOpen(false);
